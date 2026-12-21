@@ -21,7 +21,7 @@ snap() {
     done
 
     echo "--- HAL 进程 ---"
-    P=$(pidof android.hardware.biometrics.fingerprint@2.1-service.xiaomi_sdm660)
+    P=$(pgrep -f 'android.hardware.biometrics.fingerprint@2.1-service' 2>/dev/null | head -1)
     echo "pid=$P"
 
     if [ -n "$P" ]; then
